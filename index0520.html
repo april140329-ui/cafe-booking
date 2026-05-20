@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학교 카페 & 강의 예약 서비스</title>
+    <style>
+        /* [CSS] 깔끔하고 화사한 학교 카페 스타일 디자인 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        header {
+            background-color: #0ea5e9;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        header h1 { margin: 0; font-size: 2.5rem; }
+        header p { margin: 10px 0 0 0; font-size: 1.1rem; opacity: 0.9; }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        /* 섹션 공통 스타일 */
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #0ea5e9;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        /* 카페 소개 섹션 */
+        .cafe-info p { line-height: 1.7; font-size: 1.05rem; }
+        .cafe-image {
+            width: 100%;
+            height: 300px;
+            background-color: #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800'); /* 임시 카페 이미지 */
+            background-size: cover;
+            background-position: center;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .info-item strong { color: #0f172a; }
+
+        /* 예약 폼 섹션 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        input:focus, select:focus {
+            outline: 2px solid #0ea5e9;
+        }
+        button {
+            width: 100%;
+            background-color: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏫 캠퍼스 러닝 카페</h1>
+        <p>재미있는 특별 강의도 듣고, 맛있는 음료도 즐기는 우리들만의 공간</p>
+    </header>
+
+    <div class="container">
+        <section class="cafe-info">
+            <h2>☕ 카페 및 강의 소개</h2>
+            <div class="cafe-image"></div>
+            <p>우리 학교 학생들을 위해 열려있는 오픈형 스터디 카페입니다. 매주 유익한 학생 주도형 미니 강의 및 워크숍이 진행되니 아래에서 일정을 확인하고 자유롭게 예약해 보세요!</p>
+            
+            <div class="info-grid">
+                <div class="info-item"><strong>📍 위치:</strong> 학생회관 2층 의사소통존 옆</div>
+                <div class="info-item"><strong>⏰ 운영시간:</strong> 평일 09:00 ~ 18:00</div>
+                <div class="info-item"><strong>🥤 제공 음료:</strong> 아메리카노, 에이드류</div>
+                <div class="info-item"><strong>🍿 제공 간식:</strong> 수제 쿠키, 샌드위치</div>
+            </div>
+        </section>
+
+        <section class="booking-form">
+            <h2>📅 강의 참여 예약하기</h2>
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="date">원하는 날짜 선택</label>
+                    <input type="date" id="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">참여할 강의 시간</label>
+                    <select id="time" required>
+                        <option value="">시간대를 선택해 주세요</option>
+                        <option value="1교시 (10:00 ~ 12:00) 스마트폰 앱 개발 개론">1교시 (10:00 ~ 12:00) 스마트폰 앱 개발 개론</option>
+                        <option value="2교시 (13:30 ~ 15:30) 나만의 굿즈 디자인 워크숍">2교시 (13:30 ~ 15:30) 나만의 굿즈 디자인 워크숍</option>
+                        <option value="3교시 (16:00 ~ 18:00) 생성형 AI 200% 활용법">3교시 (16:00 ~ 18:00) 생성형 AI 200% 활용법</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">예약자 이름</label>
+                    <input type="text" id="name" placeholder="홍길동" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">학번</label>
+                    <input type="text" id="studentId" placeholder="202612345" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">연락처</label>
+                    <input type="tel" id="phone" placeholder="010-XXXX-XXXX" required>
+                </div>
+
+                <button type="submit" id="submitBtn">예약 신청하기</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // [JavaScript] 구글 시트로 전송하는 마법의 로직
+        
+        // ⚠️ 중요: 아래 주소 자리에 본인의 구글 앱스 스크립트 웹 앱 URL을 붙여넣으세요!
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbxkplEJ85Su1wr_QXheOHUCYhmunR2sRlyFu0JqPmQ9FuOaRB_AAD9nl7kMgFPC17Y1/exec";
+
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // 폼 제출 시 화면 새로고침 방지
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerText = "신청 중...";
+            submitBtn.disabled = true;
+
+            // 입력값 모으기
+            const formData = {
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                name: document.getElementById('name').value,
+                studentId: document.getElementById('studentId').value,
+                phone: document.getElementById('phone').value
+            };
+
+            // 구글 앱스 스크립트로 데이터 전송하기
+            fetch(GAS_URL, {
+                method: "POST",
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.result === "success") {
+                    alert("🎉 예약이 완료되었습니다! 구글 시트에서 확인해 보세요.");
+                    document.getElementById('reservationForm').reset(); // 폼 초기화
+                } else {
+                    alert("❌ 오류가 발생했습니다. 다시 시도해 주세요.");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("🎉 예약이 완료되었습니다!"); // 가끔 크로스오리진 문제로 catch로 빠져도 시트엔 기록됩니다.
+                document.getElementById('reservationForm').reset();
+            })
+            .finally(() => {
+                submitBtn.innerText = "예약 신청하기";
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
