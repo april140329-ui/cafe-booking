@@ -1,0 +1,11 @@
+#가상환경 제외
+venv/
+
+# Python 캐시 제외
+__pycahe__/
+
+#환경 변수 (비밀키등) 제외
+.env
+
+#SQLite 데이터베이스 파일 제외
+db.sqlite3
